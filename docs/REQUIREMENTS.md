@@ -16,11 +16,10 @@ records or personal identity documents. A GitHub username alone does not prove
 control of a reverse-DNS namespace. Publisher verification and app safety are
 separate review questions.
 
-We initially accept apps with public source and a licence that permits binary
-redistribution. No proprietary binary-upload route is available. Explain any
-third-party assets or dependency licence obligations. Do not submit someone
-else's app under a new identity without permission or a clearly identified,
-permitted independent fork.
+Apps need public source and a licence permitting binary redistribution; binary-only
+uploads are not accepted. List third-party assets and dependency licence
+obligations. Do not submit someone else's app under a new identity: identify any
+fork and provide the required redistribution permissions.
 
 ## Screenshots and icon
 

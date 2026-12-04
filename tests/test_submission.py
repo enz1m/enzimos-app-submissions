@@ -1,4 +1,3 @@
-"""One public-admission workflow: valid listing, maintainer update, hostile changes."""
 import importlib.util
 import json
 from pathlib import Path
@@ -46,7 +45,6 @@ class Admission(unittest.TestCase):
             refused=subprocess.run([sys.executable,str(HERE/'tools/export_catalog.py'),'--root',str(proposal),'--output',str(leaked)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             self.assertNotEqual(refused.returncode,0);self.assertFalse(leaked.exists())
 
-            # Admission must not grant update rights to a different account.
             approved=scratch/'approved';shutil.copytree(proposal,approved)
             entry['version']='1.0.1';entry['release_notes']='A reviewed update.'
             (app/'submission.json').write_text(json.dumps(entry));stage(proposal)
@@ -56,11 +54,9 @@ class Admission(unittest.TestCase):
             entry['maintainers'].append('attacker');entry['maintainer_ids']['attacker']=20;(app/'submission.json').write_text(json.dumps(entry));stage(proposal)
             with self.assertRaisesRegex(ValueError,'approved maintainer'):validator.check(proposal,approved,'attacker',20)
             entry['maintainers'].remove('attacker');entry['maintainer_ids'].pop('attacker');(app/'submission.json').write_text(json.dumps(entry));stage(proposal)
-            # Ordinary authors cannot alter policy helpers in an app update.
             (proposal/'reviewers.json').write_text('{"reviewers":["attacker"]}');stage(proposal)
             with self.assertRaisesRegex(ValueError,'only their app'):validator.check(proposal,approved,'developer-one',10)
             shutil.copyfile(approved/'reviewers.json',proposal/'reviewers.json')
-            # Assets must be real bounded images; paths cannot escape the app.
             (app/'screenshots/01.png').unlink();(app/'screenshots/01.png').symlink_to(app/'icon.png');stage(proposal)
             with self.assertRaisesRegex(ValueError,'nonregular/escaping'):validator.check(proposal,approved,'developer-one',10)
             (app/'screenshots/01.png').unlink();(app/'screenshots/01.png').write_bytes(b'not an image');stage(proposal)

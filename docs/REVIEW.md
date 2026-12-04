@@ -1,8 +1,8 @@
 # Reviewer operations
 
 Only repository reviewers manage review labels and approve release promotion.
-Initial reviewer registry: `reviewers.json`. Labels are human-maintained review
-states, not an automatic claim that a build or verification happened.
+The reviewer registry is `reviewers.json`. Labels record human review
+decisions; they do not show that a build or verification ran.
 
 ## Initial review
 
@@ -60,9 +60,6 @@ Required status: `Review submission metadata`. The PR-target workflow has only
 read access, checks out the trusted BASE policy separately, parses proposed
 files as data and contains no app build step or deployment credentials. Tests
 run from the base policy too. A separate push check validates merged metadata.
-The new boundary test covers legitimate intake and refused unauthorised updates
-and assets; there is no existing test of this new public admission boundary to
-extend. No fixture app is advertised as a real submission or installed app.
 
 Keep one code-owner approval, stale-approval dismissal, required metadata status,
 resolved conversations and no force pushes/deletions on main. With only one

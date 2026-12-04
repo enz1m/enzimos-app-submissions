@@ -1,4 +1,4 @@
-"""New boundary: source-build admission must reject undeclared build authority."""
+"""Source-build admission checks for undeclared build authority."""
 import importlib.util
 from pathlib import Path
 import sys
